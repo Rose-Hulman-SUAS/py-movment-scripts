@@ -39,7 +39,7 @@ from typing import List, Optional, Sequence, Tuple, Union
 
 from pymavlink import mavutil
 
-
+# peppa pig
 # =============================================================================
 # USER CONFIGURATION
 # =============================================================================
@@ -94,7 +94,7 @@ TRANSIT_WAYPOINTS = [
 #         straight-line legs instead of a generated square/grid/lawnmower.
 # True  = after the transit waypoints, also generate a lawnmower search pattern
 #         inside SEARCH_BOUNDARY.
-ENABLE_LAWNMOWER_SEARCH = False
+ENABLE_LAWNMOWER_SEARCH = True
 
 # Your log shows the drone staying in GUIDED and printing WP_LOOP messages such as:
 #   WP_LOOP: Going to WP 1/4 (loop 1/2)
@@ -118,13 +118,18 @@ ABORT_IF_WP_LOOP_SEEN = True
 
 # Optional Phase 2: lawnmower search boundary.
 # This is ignored when ENABLE_LAWNMOWER_SEARCH = False.
+# SEARCH_BOUNDARY = [
+#     (39.5037394, -87.3216409),
+#     (39.5043303, -87.3213621),
+#     (39.5041766, -87.3208151),
+#     (39.5035857, -87.3210939),
+# ]
 SEARCH_BOUNDARY = [
-    (39.5037394, -87.3216409),
-    (39.5043303, -87.3213621),
-    (39.5041766, -87.3208151),
-    (39.5035857, -87.3210939),
+    (39.4993444, -87.3299056),
+    (39.5051444, -87.3271778),
+    (39.5044556, -87.3200889),
+    (39.5000361, -87.3202833),
 ]
-
 LANE_SPACING_M = 12.0
 
 # Manual override / pause modes.
@@ -297,7 +302,7 @@ def uv_to_ne(
     return north_m, east_m
 
 
-
+#test
 def line_polygon_intersections_u(
     polygon_uv: Sequence[Tuple[float, float]],
     v_query: float,
